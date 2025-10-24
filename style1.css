@@ -1,0 +1,155 @@
+/* === Responsive GEMINI text CSS (multi-breakpoint mobile-tuned) === */
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+    overflow: auto;
+}
+
+.container {
+    text-align: center;
+    max-width: 90%;
+    padding: 10px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.animated-text {
+    font-weight: bold;
+    /* Base responsive clamp for desktop/tablet; overridden by narrower breakpoints below */
+    font-size: clamp(16px, 5.5vw, 56px);
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: .15em solid orange;
+    animation: type-and-reset 10s steps(40) infinite;
+    max-width: 100%;
+    box-sizing: border-box;
+    display: inline-block;
+}
+
+.line {
+    display: block;
+    line-height: 1.2;
+}
+
+.line:first-child { color: #4285F4; }
+.line:last-child  { color: #7BD88F; }
+
+@keyframes type-and-reset {
+    0%   { width: 0; border-color: red; }
+    40%  { width: 100%; border-color: red; }
+    50%  { width: 100%; border-color: transparent; }
+    70%  { width: 0; border-color: transparent; }
+    100% { width: 0; border-color: red; }
+}
+
+.static-text {
+    font-size: clamp(12px, 3.5vw, 20px);
+    color: #FFD700;
+    margin-top: 20px;
+    white-space: normal; /* allow wrapping on narrow screens */
+    max-width: 100%;
+    overflow: visible;
+    text-overflow: clip;
+    box-sizing: border-box;
+}
+
+/* -----------------------------
+   Mobile / phone specific breakpoints
+   (from narrowest → larger phones)
+   ----------------------------- */
+
+/* Very small phones (<= 320px) */
+@media (max-width: 320px) {
+    .animated-text {
+        font-size: clamp(14px, 5.9vw, 30px);
+        border-right: .10em solid orange; /* thinner cursor for tiny screens */
+        animation: type-and-reset 7.5s steps(20) infinite;
+    }
+    .static-text {
+        font-size: clamp(11px, 4.8vw, 14px);
+    }
+}
+
+/* Small phones (321px - 360px) */
+@media (min-width: 321px) and (max-width: 360px) {
+    .animated-text {
+        font-size: clamp(14px, 5.9vw, 34px);
+        border-right: .11em solid orange;
+        animation: type-and-reset 8s steps(24) infinite;
+    }
+    .static-text {
+        font-size: clamp(11px, 4.2vw, 15px);
+    }
+}
+
+/* Narrow larger phones (361px - 412px) */
+@media (min-width: 361px) and (max-width: 412px) {
+    .animated-text {
+        font-size: clamp(15px, 6.2vw, 38px);
+        border-right: .12em solid orange;
+        animation: type-and-reset 8.5s steps(28) infinite;
+    }
+    .static-text {
+        font-size: clamp(12px, 3.8vw, 16px);
+    }
+}
+
+/* Medium phones (413px - 425px) */
+@media (min-width: 413px) and (max-width: 425px) {
+    .animated-text {
+        font-size: clamp(16px, 5.5vw, 42px);
+        border-right: .13em solid orange;
+        animation: type-and-reset 9s steps(32) infinite;
+    }
+    .static-text {
+        font-size: clamp(12px, 3.5vw, 17px);
+    }
+}
+
+/* Large phones / phablets (426px - 480px) */
+@media (min-width: 426px) and (max-width: 480px) {
+    .animated-text {
+        font-size: clamp(16px, 6vw, 46px);
+        border-right: .14em solid orange;
+        animation: type-and-reset 9.5s steps(36) infinite;
+    }
+    .static-text {
+        font-size: clamp(12px, 3.2vw, 18px);
+    }
+}
+
+/* Tall / compact phones and small phablets (481px - 568px) */
+@media (min-width: 481px) and (max-width: 568px) {
+    .animated-text {
+        font-size: clamp(16px, 5.5vw, 50px);
+        border-right: .145em solid orange;
+        animation: type-and-reset 10s steps(38) infinite;
+    }
+    .static-text {
+        font-size: clamp(12px, 2.8vw, 19px);
+    }
+}
+
+/* Small tablets / large phones (569px - 768px) */
+@media (min-width: 569px) and (max-width: 768px) {
+    .animated-text {
+        font-size: clamp(16px, 5.2vw, 56px);
+        border-right: .15em solid orange;
+        animation: type-and-reset 10s steps(40) infinite;
+    }
+    .static-text {
+        font-size: clamp(12px, 2.4vw, 20px);
+    }
+}
+
+/* End of breakpoints — desktops/tablets default to base clamp values above */
+
